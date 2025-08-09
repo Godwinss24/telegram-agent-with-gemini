@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/workflow/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/workflow/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/workflow",
+  "projects": {
+    "gateway": {
+      "type": "application",
+      "root": "apps/gateway",
+      "entryFile": "main",
+      "sourceRoot": "apps/gateway/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/gateway/tsconfig.app.json"
+      }
+    },
+    "workflow": {
+      "type": "application",
+      "root": "apps/workflow",
+      "entryFile": "main",
+      "sourceRoot": "apps/workflow/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/workflow/tsconfig.app.json"
+      }
+    }
+  }
+}
